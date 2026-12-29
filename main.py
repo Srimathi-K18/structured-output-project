@@ -53,7 +53,6 @@ def generate_data(topic):
 
             # Convert JSON into Python data
             data = json.loads(ai_output)
-
             # Validate against schema
             validated_data = ElectronicsTopic.model_validate(data)
 
