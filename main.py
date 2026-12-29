@@ -101,3 +101,15 @@ if __name__ == "__main__":
 
     except (ValueError, requests.RequestException) as error:
         print("Error:", error)
+        print("\nTesting invalid data:")
+
+try:
+    ElectronicsTopic.model_validate({
+        "topic": "Diode",
+        "definition": "A semiconductor device",
+        "working": "Allows current in one direction",
+        "applications": "Rectification"
+    })
+
+except ValidationError as error:
+    print("Invalid data rejected successfully!")
